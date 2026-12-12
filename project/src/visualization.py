@@ -1,4 +1,5 @@
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
 
 from analysis import REGION_NAMES, average_by_group
 from load_data import PROJECT_DIR, load_data
@@ -46,6 +47,24 @@ def plot_regional_mpg(cars):
     save_chart(fig, "mpg_by_region.png")
 
 
+def plot_mpg_histogram(cars):
+    mpg = [car["mpg"] for car in cars]
+
+    fig, ax = new_chart("Распределение MPG", "MPG", "Количество автомобилей, шт.")
+    ax.hist(mpg, bins=12, color=CHART_COLOR, edgecolor="white", linewidth=1)
+    ax.yaxis.set_major_locator(MaxNLocator(integer=True))
+    save_chart(fig, "mpg_histogram.png")
+
+
+def plot_weight_mpg(cars):
+    weights = [car["weight"] for car in cars]
+    mpg = [car["mpg"] for car in cars]
+
+    fig, ax = new_chart("Масса автомобиля и MPG", "Масса автомобиля, фунты", "MPG")
+    ax.scatter(weights, mpg, color=CHART_COLOR, s=22, alpha=0.6, edgecolors="none")
+    save_chart(fig, "mpg_vs_weight.png")
+
+
 def main():
     # Скрипт сохраняет PNG и может работать без окна с графиком.
     plt.switch_backend("Agg")
@@ -53,6 +72,8 @@ def main():
     CHARTS_DIR.mkdir(exist_ok=True)
     plot_yearly_mpg(cars)
     plot_regional_mpg(cars)
+    plot_mpg_histogram(cars)
+    plot_weight_mpg(cars)
     print(f"Графики сохранены в {CHARTS_DIR}")
 
 
