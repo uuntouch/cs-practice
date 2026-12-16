@@ -1,6 +1,6 @@
 # Анализ топливной экономичности автомобилей 1970–1982 годов
 
-- **Автор** — Никита __________________
+- **Автор** — Лозовой Никита
 - **Дисциплина** — ОКНИ
 - **Защита** — 22 декабря 2026 года
 
@@ -25,7 +25,7 @@
 | [src/visualization.py](src/visualization.py) | Построение и сохранение четырёх графиков |
 | [results/answers.txt](results/answers.txt) | Ответы, которые создаёт `analysis.py` |
 | [charts/](charts/) | Четыре графика в PNG |
-| [dashboard/](dashboard/) | Инструкция по созданию и публикации дашборда |
+| [dashboard/](dashboard/) | Ссылка, скриншот и инструкция по воспроизведению дашборда |
 | [requirements.txt](requirements.txt) | Зависимости Python |
 | [report.md](report.md) | Выводы и ограничение датасета |
 | [DEFENSE.md](DEFENSE.md) | Памятка к защите |
@@ -65,6 +65,6 @@ python src/visualization.py
 
 ## Дашборд
 
-[Инструкция для Yandex DataLens](dashboard/INSTRUCTIONS.md)
-
-Публичную ссылку нужно добавить сюда и в `dashboard/LINK.txt` после публикации. Скриншот нужно сохранить в `dashboard/dashboard.png`.
+- [Открыть публичный дашборд в Yandex DataLens](https://datalens.yandex/vdz8shdxmgied?_share_link=public)
+- [Скриншот дашборда](dashboard/dashboard.png)
+- [Инструкция по воспроизведению и контрольные значения](dashboard/INSTRUCTIONS.md)
